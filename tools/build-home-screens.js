@@ -25,7 +25,6 @@ const glyph = (name, x, y, size, colour, stroke = 2.3) => `<g transform="transla
 const APPS = [
   { name: 'Phone', icon: 'phone', colour: '#34C759', ok: true },
   { name: 'Messages', icon: 'message-circle', colour: '#34C759', ok: true },
-  { name: 'WhatsApp', icon: 'message-square', colour: '#25D366', ok: true },
   { name: 'Maps', icon: 'map', colour: '#30B0C7', ok: true },
   { name: 'Videos', icon: 'play', colour: '#FF3B30' },
   { name: 'Weather', icon: 'cloud-sun', colour: '#1E90FF', ok: true },
@@ -79,7 +78,7 @@ function screen (os) {
   const top = os === 'android' ? 128 : 74
   const rowH = 96
   const cols = [52, 137.3, 222.7, 308]
-  const grid = APPS.slice(0, 16).map((a, i) => app(a, cols[i % 4], top + Math.floor(i / 4) * rowH, size, os)).join('')
+  const grid = APPS.map((a, i) => app(a, cols[i % 4], top + Math.floor(i / 4) * rowH, size, os)).join('')
 
   let extra = ''
   if (os === 'android') {
